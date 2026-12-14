@@ -49,6 +49,8 @@ Then follow the instructions in the confirmation email: click “Join this Group
 
 You can also [join through Google Groups](https://groups.google.com/a/owasp.org/g/israel-chapter). Choose “Each email” to receive announcements.
 
+The [OWASP Israel WhatsApp group]({{ '/whatsapp' | relative_url }}) is another way to get chapter updates.
+
 </div>
 </div>
 </section>
