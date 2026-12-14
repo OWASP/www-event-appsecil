@@ -12,7 +12,7 @@ redirect_from:
 
 Registration for AppSec Israel 2027 is **not open yet**. Dates, ticket details, and the registration link will be announced here.
 
-[Join the chapter mailing list for announcements]({{ '/chapter/#mailing-list' | relative_url }}).
+[Get chapter updates]({{ '/chapter/#get-chapter-updates' | relative_url }}).
 
 [Back to the 2027 conference]({{ '/conference.html' | relative_url }}) · [Explore the 2026 archive]({{ '/2026/' | relative_url }}).
 

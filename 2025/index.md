@@ -34,7 +34,7 @@ Please note that AppSecIL is family friendly and wheelchair accessible. Please n
 
 **Don’t forget to use the #AppSecIL hashtag on social media!**
 
-<a href="https://groups.google.com/u/1/a/owasp.org/g/israel-chapter" class="button button_type_inverse button_with-arrow" target="_blank">Sign up to our mailing list for updates</a>
+<a href="{{ '/chapter/#get-chapter-updates' | relative_url }}" class="button button_type_inverse button_with-arrow">Get chapter updates</a>
   
   </div>
   </div>
