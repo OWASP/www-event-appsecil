@@ -21,7 +21,7 @@ redirect_from:
 
 <div class="buttons-area">
 <a href="{{ '/registration.html' | relative_url }}" class="button button_type_main">Registration updates</a>
-<a href="{{ '/chapter/#mailing-list' | relative_url }}" class="button button_type_main">Get announcements</a>
+<a href="{{ '/chapter/#get-chapter-updates' | relative_url }}" class="button button_type_main">Get announcements</a>
 </div>
 
   </div>
@@ -175,7 +175,7 @@ AppSec Israel is driven by dedicated people who contribute their time, energy, a
 
 Venue and accessibility information for the 2027 conference will be published once the location is confirmed.
 
-<a href="{{ '/chapter/#mailing-list' | relative_url }}" class="button button_type_main">Get chapter updates</a>
+<a href="{{ '/chapter/#get-chapter-updates' | relative_url }}" class="button button_type_main">Get chapter updates</a>
 
 </div>
 </div>

@@ -12,7 +12,7 @@ redirect_from:
 
 The call for presentations for AppSec Israel 2027 is **not open yet**. Submission dates and instructions will be announced here.
 
-For announcements, join the [chapter mailing list]({{ '/chapter/#mailing-list' | relative_url }}) or the [OWASP Israel WhatsApp group]({{ '/whatsapp' | relative_url }}).
+[Get chapter updates]({{ '/chapter/#get-chapter-updates' | relative_url }}).
 
 [Back to the 2027 conference]({{ '/conference.html' | relative_url }}) · [Explore the 2026 archive]({{ '/2026/' | relative_url }}).
 

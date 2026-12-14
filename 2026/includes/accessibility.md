@@ -4,4 +4,4 @@ Please notify a volunteer if there are any problems.
 
 ---
 
-<a href="https://groups.google.com/u/1/a/owasp.org/g/israel-chapter" class="button button_type_main" target="_blank">Sign up to our mailing list for updates</a>
+<a href="{{ '/chapter/#get-chapter-updates' | relative_url }}" class="button button_type_main">Get chapter updates</a>

@@ -41,7 +41,9 @@ Application security is a year-round conversation. Our chapter brings people tog
 
 ## Get chapter updates
 
-**We’re moving away from Meetup.com at the end of 2026.** Join the chapter mailing list to stay informed about future meetups and events.
+**We’re moving away from Meetup.com at the end of 2026.** Get announcements about future OWASP Israel meetups and events through either channel below.
+
+### Mailing list
 
 Email [israel-chapter+subscribe@owasp.org](mailto:israel-chapter+subscribe@owasp.org).
 
@@ -49,7 +51,9 @@ Then follow the instructions in the confirmation email: click “Join this Group
 
 You can also [join through Google Groups](https://groups.google.com/a/owasp.org/g/israel-chapter). Choose “Each email” to receive announcements.
 
-The [OWASP Israel WhatsApp group]({{ '/whatsapp' | relative_url }}) is another way to get chapter updates.
+### WhatsApp
+
+[Join the OWASP Israel WhatsApp group]({{ '/whatsapp' | relative_url }}).
 
 </div>
 </div>
