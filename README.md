@@ -110,9 +110,28 @@ navigation, a nested subsection TOC, and previous/next links. The sidebar stays
 visible on desktop and becomes a collapsible contents panel on smaller screens.
 Archive typography and layout are in `assets/css/conference-archive.css`.
 
+## Preserving the 2017 and 2018 Jekyll sites
+
+Each year has a `source.json` in `assets/conferences/<year>/` with the original
+HTML from the live site, page URLs, the OWASP GitHub revision and SHA-256
+checksums of the local images and sponsorship PDF. The page order in each
+snapshot sets the archive navigation. The importer uses the same page renderer
+as the wiki archive and works offline after installing the dependencies above.
+
+```powershell
+python _tools/import-jekyll-conferences.py
+```
+
+Commit the snapshots and assets together with the generated `2017/` and
+`2018/` folders. Edit the importer instead of the generated pages. Sched
+agendas, maps and Eventbrite widgets are represented by external links.
+The snapshots contain the original embed markup, not third-party content.
+
+## Checking archive links
+
 To check links after building, run `python _tools/check-links.py --external`.
 This checks internal links and anchors throughout the built site, plus external
-URLs from the conference history and 2007–2016 archive. Results and affected
+URLs from the conference history and 2007–2018 archive. Results and affected
 pages are saved in `_tools/link-check-report.md` and `.json`. Use
 `--reuse-external` to reuse previous external results while checking updated
 local pages. HTTP 404/410 responses are listed separately from blocked requests,

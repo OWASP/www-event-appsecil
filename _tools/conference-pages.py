@@ -1,4 +1,4 @@
-"""Render preserved wiki content as an accessible, static multipage archive."""
+"""Render preserved conference content as an accessible, static multipage archive."""
 from html import escape
 import json
 import re
@@ -7,13 +7,15 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 
+def slug(text):
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-') or 'section'
+
+
+def url(path):
+    return "{{ '" + path + "' | relative_url }}"
+
+
 def render_pages(root, year, name, soup, source, revision, snapshot, related_sources=()):
-    def slug(text):
-        return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-') or 'section'
-
-    def url(path):
-        return "{{ '" + path + "' | relative_url }}"
-
     overview = BeautifulSoup('', 'html.parser')
     parts = [('Overview', '', overview)]
     related = list(soup.select('section[id^="archive-"]'))
@@ -63,6 +65,23 @@ def render_pages(root, year, name, soup, source, revision, snapshot, related_sou
             provenance[id(body)] = source_by_title[original_title]
         add_part(title, body)
 
+    def attribution(body):
+        page_source = source
+        page_revision = revision
+        page_snapshot = '/assets/conferences/' + str(year) + '/' + snapshot.name
+        if id(body) in provenance:
+            record = provenance[id(body)]
+            page_source = 'https://wiki.owasp.org/index.php/' + quote(record['title'].replace(' ', '_'))
+            page_revision = record['revision']
+            page_snapshot = record['snapshot']
+        return f'''<p>Preserved from the <a href="{page_source}">original OWASP wiki</a> (revision {page_revision}). <a href="{url(page_snapshot)}">Source snapshot</a>.</p>
+<p>OWASP wiki contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, unless otherwise noted. Formatting and navigation adapted for this archive. Available wiki files are stored locally; external websites and recordings depend on their original hosts.</p>'''
+
+    return render_parts(root, year, name, parts, attribution)
+
+
+def render_parts(root, year, name, parts, attribution):
+    """Render ordered (title, slug, body) parts with source-specific attribution."""
     anchors = {}
     page_data = []
     for title, key, body in parts:
@@ -118,14 +137,6 @@ def render_pages(root, year, name, soup, source, revision, snapshot, related_sou
                 adjacent = page_data[index]
                 pagination.append(f'<a href="{url(adjacent[3])}">{label}: {escape(adjacent[0])}</a>')
         page_title = name if not key else f'{title} | {name}'
-        page_source = source
-        page_revision = revision
-        page_snapshot = '/assets/conferences/' + str(year) + '/' + snapshot.name
-        if id(body) in provenance:
-            record = provenance[id(body)]
-            page_source = 'https://wiki.owasp.org/index.php/' + quote(record['title'].replace(' ', '_'))
-            page_revision = record['revision']
-            page_snapshot = record['snapshot']
         overview_links = ''
         if not key:
             overview_links = '<h2>Explore this conference</h2><ul class="archive-page-list">' + ''.join(
@@ -151,8 +162,7 @@ permalink: {path}
 {body}
 {overview_links}
 <nav class="archive-pagination" aria-label="Previous and next pages">{' '.join(pagination)}</nav>
-<footer class="archive-source"><p>Preserved from the <a href="{page_source}">original OWASP wiki</a> (revision {page_revision}). <a href="{url(page_snapshot)}">Source snapshot</a>.</p>
-<p>OWASP wiki contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, unless otherwise noted. Formatting and navigation adapted for this archive. Available wiki files are stored locally; external websites and recordings depend on their original hosts.</p></footer>
+<footer class="archive-source">{attribution(body)}</footer>
 </article></div></div>
 '''
         output.write_text('\n'.join(line.rstrip() for line in rendered.splitlines()) + '\n', encoding='utf-8')

@@ -72,7 +72,7 @@ def main():
         page_url = '/' + relative
         if page_url.endswith('index.html'):
             page_url = page_url[:-10]
-        archive = relative.split('/')[0] in {str(y) for y in range(2007, 2017)} or relative == 'conferences/index.html'
+        archive = relative.split('/')[0] in {str(y) for y in range(2007, 2019)} or relative == 'conferences/index.html'
         for link in document.links:
             resolved = urljoin(ORIGIN + page_url, link)
             parsed = urlparse(resolved)
@@ -118,7 +118,7 @@ def main():
     report = {'checked_at': datetime.now(timezone.utc).isoformat(), 'html_pages': len(documents),
               'internal_references_checked': checked,
               'internal_issues': [{'url': url, 'issue': issue, 'pages': sorted(pages)} for (url, issue), pages in sorted(internal.items())],
-              'external_scope': 'Conference history and 2007–2016 archive pages; external fragments are not checked.',
+              'external_scope': 'Conference history and 2007–2018 archive pages; external fragments are not checked.',
               'external_results': sorted(results, key=lambda result: result['url'])}
     (ROOT / '_tools/link-check-report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     lines = ['# Link check', '', f"Checked {len(documents)} built HTML pages and {checked} internal references.", '', '## Internal issues', '']
