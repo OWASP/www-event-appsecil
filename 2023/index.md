@@ -17,7 +17,7 @@ Thanks to **[the organizations](#thanks-to-our-fabulous-sponsors)** who supporte
 <!--The agendas and **links for webinars** for the [training day](Training) and the [main track talks](Agenda) have now been published!-->
 
 The annual OWASP AppSec Israel Conference is the largest conference in Israel for application security,  
-and regularly draws hundreds of participants. [Over 700 people attended the previous in-person conference](https://2018.appsecil.org)! 
+and regularly draws hundreds of participants. [Over 700 people attended the previous in-person conference]({{ '/2018/' | relative_url }})!
 
 But AppSecIL is not just for security experts!
 

@@ -61,3 +61,17 @@
   .archive-layout { display: block; }
   .archive-sidebar, .archive-pagination { display: none; }
 }
+
+.conference-archive .sponsor-tier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.conference-archive .sponsor-tier img {
+  width: 150px;
+  max-height: 90px;
+  object-fit: contain;
+  background: white;
+}
