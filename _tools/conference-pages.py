@@ -7,6 +7,55 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 
+# Keep the original URLs in source snapshots. Apply corrections only when rendering.
+LINK_REPLACEMENTS = {
+    'https://appsecil2015.sched.org/': 'https://appsecil2015.sched.com/',
+    'https://appsecil2016.sched.org/': 'https://appsecil2016.sched.com/',
+    'https://appsecil2016.sched.org/event/8CKb': 'https://appsecil2016.sched.com/event/8CKb',
+    'https://www.ge.com/digital/': 'https://www.gevernova.com/software/',
+    'http://www.synopsys.com/software/pages/default.aspx': 'https://www.synopsys.com/',
+    'https://www.synopsys.com/software/pages/default.aspx': 'https://www.synopsys.com/',
+}
+
+PHOTO_ALBUMS = {
+    'http://picasaweb.google.com/oshezaf/OWASPIsrael2007',
+    'http://picasaweb.google.com/ofer.maor/OWASPIL2010',
+    'https://picasaweb.google.com/111457273021170719482/OWASPIsrael2011',
+    'https://drive.google.com/drive/folders/0B0_K8tApcXxmVzBkcDNFUmt5S0U',
+}
+CLOSED_FORMS = {
+    'https://docs.google.com/forms/d/1KhIFqyFl0rACd4hzqf2SlSB2niz8zM1clgAdRGC0vfk',
+    'http://goo.gl/forms/hk5c4U9Ku3',
+}
+
+# Retain names and logos without linking to dead profiles or parked domains.
+UNAVAILABLE_LINKS = {
+    'http://www.apachesecurity.net',
+    'http://www.seekersec.com',
+    'http://www.secoz.com/',
+    'https://wiki.owasp.org/index.php/User:Oshezaf',
+    'http://www.ca.com/us/about-us/Innovation/ca-labs/people/ethan-hadar.aspx',
+}
+
+
+def update_links(body):
+    for link in body.select('a[href]'):
+        href = link['href']
+        if href in LINK_REPLACEMENTS:
+            link['href'] = LINK_REPLACEMENTS[href]
+        elif href == 'http://www.colman.ac.il/about/roads/Pages/default.aspx':
+            link['href'] = 'https://www.colman.ac.il/'
+            link.string = 'College of Management'
+        elif href in UNAVAILABLE_LINKS:
+            link.unwrap()
+        elif href == 'http://www.ikotler.org/AllYourMobileAppsAreBelongToUs_OWASP2011IL.pdf':
+            link.replace_with('Presentation unavailable')
+        elif href.split('?', 1)[0] in PHOTO_ALBUMS:
+            link.find_parent('p').string = 'The original conference photo album is no longer available.'
+        elif href in CLOSED_FORMS:
+            link.find_parent('p').string = 'The call for proposals is closed.'
+
+
 def slug(text):
     return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-') or 'section'
 
@@ -85,6 +134,7 @@ def render_parts(root, year, name, parts, attribution):
     anchors = {}
     page_data = []
     for title, key, body in parts:
+        update_links(body)
         path = f'/{year}/' + (key + '/' if key else '')
         ids = {tag['id'] for tag in body.select('[id]')}
         for index, heading in enumerate(body.find_all(re.compile('^h[2-6]$')), 1):

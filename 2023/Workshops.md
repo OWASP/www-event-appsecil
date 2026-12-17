@@ -7,7 +7,7 @@ These workshops are **NOT** for security experts with many years of experience, 
 
 The aim is to provide a hands-on, crash course in key application security topics for developers, QA engineers, and anyone new to the AppSec field! 
 
-The workshops day is free to attend, however [registration is required](/Register). 
+The workshops day is free to attend, however [registration is required]({{ '/2023/Register' | relative_url }}).
 
 #### **IMPORTANT: Please see the workshop pre-requisites [on this page](https://docs.google.com/document/d/1B8cWvXOJpbXZhERl1eqezQIesZBcpM9MrwKWQrT_Ejs/edit?usp=sharing) and complete the form with your workshop requests [on this page](https://forms.gle/qj4CYfTGtEzs5Fde6).**
 
