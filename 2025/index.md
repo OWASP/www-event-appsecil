@@ -9,9 +9,7 @@ layout: custom-2025
 
 ### {{ site.data.year-2025.config.dates.conference }} | {{ site.data.year-2025.config.address }}
 
-**Registration for AppSec Israel 2025 is closed.**
-
-<a href="./agenda" class="button button_type_main">View the 2025 agenda</a>
+<a href="https://appsecil2025.forms-wizard.biz/" class="button button_type_main">Register now!</a>
 
   </div>
 </section>
@@ -24,7 +22,7 @@ layout: custom-2025
 
 Join 1,000+ developers, DevOps engineers, architects, security specialists, and product leaders for a day of expert talks, hands-on sessions, and networking.
 
-The call for papers is closed.
+Call for Papers has now closed! Stay tuned for the agenda!
 
 <!--<a href="./CFP" class="button button_type_main">Submit your talk</a>-->
 

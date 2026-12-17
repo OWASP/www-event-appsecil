@@ -124,6 +124,9 @@ def main():
                 continue
             url = urljoin(WIKI + '/index.php/' + title, value)
             url = re.sub(r'^https?://(https?://)', r'\1', url)
+            # The 2015 and 2016 agendas moved to sched.com. Preserve session paths.
+            if urlparse(url).hostname in ('appsecil2015.sched.org', 'appsecil2016.sched.org'):
+                url = url.replace('.sched.org/', '.sched.com/', 1)
             if urlparse(url).hostname in ('owasp.org', 'www.owasp.org') and urlparse(url).path.startswith('/images/'):
                 url = WIKI + urlparse(url).path
             target = unquote(urlparse(url).path.removeprefix('/index.php/')).replace('_', ' ')

@@ -43,7 +43,7 @@ Trains are available outside of the Arrivals Hall (Level G) of Ben Gurion Airpor
 
 ### Visas
 Prior to booking flights, don't forget to ensure that your passport is valid until at least 6 months after entry into Israel.   
-Participants from most countries [do not require a visa to enter Israel](https://en.wikipedia.org/wiki/Visa_policy_of_Israel), but we suggest that you check this with your travel agent or on the website of the [Israeli Population and Immigration Authority](https://israel-entry.piba.gov.il/).
+Participants from most countries [do not require a visa to enter Israel](https://en.wikipedia.org/wiki/Visa_policy_of_Israel), but we suggest that you check this with your travel agent or on the website of the [Israeli Ministry of Foreign Affairs](https://embassies.gov.il/washington/ConsularServices/Pages/Visa-Information.aspx).
 
 --- 
 

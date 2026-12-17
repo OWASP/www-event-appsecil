@@ -3,13 +3,13 @@ layout: custom-2026
 startSection: lblue
 ---
 
+{% assign cfg = site.data["year-2026"].config %}
+
 <section class="page-section page-section_lblue">
 <div class="page-section__inner">
 <div class="text text_type_narrow" markdown="1">
 
 ## Registration
-
-**Registration for AppSec Israel 2026 is closed.** [View the conference agenda](./agenda).
 
 For many years, OWASP AppSecIL was completely free to attend, a community conference powered entirely by volunteers and generous sponsors. As the conference grew, we moved into more professional venues and our expenses rose accordingly. Today, AppSecIL has become the largest single-day application security conference in the world, and accommodating an event of this scale is increasingly challenging. There are very few venues that can host so many attendees, provide multiple parallel tracks in comfort, and still remain reasonably located and accessible.
 
@@ -26,5 +26,18 @@ Regular individual rate: 130 ₪
 
 
 </div>
+</div>
+</section>
+
+<section class="page-section page-section_lblue">
+<div class="page-section__inner registration-iframe-wrapper">
+
+<iframe 
+  id="registration-form"
+  src="https://appsecil2026.forms-wizard.biz/users/new" 
+  title="Registration Form"
+  class="registration-iframe">
+</iframe>
+
 </div>
 </section>
