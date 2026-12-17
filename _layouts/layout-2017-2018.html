@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+{% assign year_key = 'year-' | append: page.year %}
+{% assign conference = site.data[year_key] %}
+{% assign assets = '/assets/conferences/' | append: page.year %}
+{% assign home = '/' | append: page.year | append: '/' %}
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ conference.config.description | escape }}">
+  <title>{{ page.title | escape }} | {{ conference.config.title }}</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Exo+2|Montserrat:100,200,300,400">
+  <link rel="stylesheet" href="{{ '/assets/css/style-2023.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style-2017-2018.css' | relative_url }}">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="logo" href="{{ home | relative_url }}" aria-label="{{ conference.config.title }} home"
+         style="background-image: url('{{ assets | append: '/img/AppSecIL_logo.png' | relative_url }}')"></a>
+      {% if page.year == 2018 %}
+      <div class="host">
+        <h3>Hosted by:</h3>
+        <img src="{{ assets | append: '/img/TAU_logo.png' | relative_url }}" alt="Tel Aviv University">
+      </div>
+      {% endif %}
+    </div>
+    <nav aria-label="{{ conference.config.title }}">
+      <ul class="nav navbar-nav">
+        {% for menu in conference.menus %}
+        <li><a href="{{ menu.url | relative_url }}"{% if menu.url == page.url %} aria-current="page"{% endif %}>{{ menu.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+  <main class="main">
+    <section class="inverse">
+      {{ content }}
+    </section>
+  </main>
+  <section class="conduct">
+    <h4>CODE OF CONDUCT</h4>
+    Our conference is dedicated to providing a harassment-free conference experience for everyone, regardless of gender, race, religion, etc.. We do not tolerate harassment of conference participants in any form. Sexual language and imagery is not appropriate for any conference venue, including talks, workshops, parties, Twitter and other online media. Conference participants violating these rules may be sanctioned or expelled from the conference without recompense at the discretion of the conference organisers. <a href="{{ home | append: 'coc/' | relative_url }}">See the full version here</a>.
+  </section>
+  <footer class="footer">
+    <div>&copy; OWASP {{ conference.config.title }}</div>
+    <div>AppSec Israel is an <a href="https://www.owasp.org/">OWASP conference</a>, hosted by <a href="https://www.owasp.org/index.php/Israel">OWASP Israel Chapter</a>.</div>
+    <div class="archive-links">
+      <a href="{{ '/conferences/' | relative_url }}">Past conferences</a>
+      {% if page.year == 2018 %}
+      <a href="{{ '/2018/cfp/' | relative_url }}">Call for presentations</a>
+      <a href="{{ '/2018/cft/' | relative_url }}">Call for training</a>
+      {% endif %}
+      <a href="{{ assets | append: '/source.json' | relative_url }}">Source snapshot</a>
+    </div>
+  </footer>
+</body>
+</html>

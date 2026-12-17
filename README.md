@@ -112,20 +112,21 @@ Archive typography and layout are in `assets/css/conference-archive.css`.
 
 ## Preserving the 2017 and 2018 Jekyll sites
 
-Each year has a `source.json` in `assets/conferences/<year>/` with the original
-HTML from the live site, page URLs, the OWASP GitHub revision and SHA-256
-checksums of the local images and sponsorship PDF. The page order in each
-snapshot sets the archive navigation. The importer uses the same page renderer
-as the wiki archive and works offline after installing the dependencies above.
+The [2017](https://github.com/OWASP/AppSec-Israel-2017) and
+[2018](https://github.com/OWASP/AppSec-Israel-2018) sites use their original
+Markdown and conference data. Edit `2017/` or `2018/` and the matching
+`_data/year-<year>/` directory directly. Each page lives at its existing
+archive path, for example `2018/agenda/index.md` builds to `/2018/agenda/`.
 
-```powershell
-python _tools/import-jekyll-conferences.py
-```
+Both years use `_layouts/layout-2017-2018.html`. The original styling is
+shared with 2023, with edition-specific rules in `assets/css/style-2017-2018.css`.
+Sched agendas and Google Maps embeds still use their respective services.
+Registration pages retain the event details with a link to the original listing.
 
-Commit the snapshots and assets together with the generated `2017/` and
-`2018/` folders. Edit the importer instead of the generated pages. Sched
-agendas, maps and Eventbrite widgets are represented by external links.
-The snapshots contain the original embed markup, not third-party content.
+Keep the local images, sponsorship PDF and `source.json` in
+`assets/conferences/<year>/`. Each snapshot records the original HTML, source
+URLs, GitHub revision and asset checksums for comparison. The wiki importer
+only handles 2007–2016.
 
 ## Checking archive links
 
