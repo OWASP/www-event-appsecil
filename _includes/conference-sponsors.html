@@ -1,0 +1,16 @@
+{% assign year_key = 'year-' | append: page.year %}
+{% assign images = '/assets/conferences/' | append: page.year | append: '/img/Sponsors/' %}
+<div class="sponsor-tier">
+  {% for sponsor in site.data[year_key].sponsors[include.tier] %}
+  <span class="sponsor {{ include.tier | replace: 'ctf', 'community' }}-sponsor">
+    {% if include.tier == 'alacarte' %}<span>{{ sponsor.type }}</span><hr>{% endif %}
+    <a href="{{ sponsor.url | escape }}" title="{{ sponsor.name | escape }}" target="_blank" rel="noopener">
+      {% if sponsor.image %}
+      <img src="{{ sponsor.image | prepend: images | relative_url | uri_escape }}" alt="{{ sponsor.name | escape }}" loading="lazy">
+      {% else %}
+      <span>{{ sponsor.name | escape }}</span>
+      {% endif %}
+    </a>
+  </span>
+  {% endfor %}
+</div>

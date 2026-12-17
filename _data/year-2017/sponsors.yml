@@ -1,0 +1,96 @@
+diamond:
+- name: GE Digital
+  url: https://www.ge.com/digital/
+  image: GE_digital.png
+gold:
+- name : Imperva
+  url  : https://www.imperva.com/
+  image: Imperva.png
+- name : Synopsys
+  url  : https://www.synopsys.com/software/pages/default.aspx
+  image: synopsys.jpg
+- name : WhiteSource
+  url  : https://www.whitesourcesoftware.com/
+  image: Whitesource.png
+- name : Akamai
+  url  : https://www.akamai.com/
+  image: Akamai.png
+- name : PerimeterX
+  url  : https://www.perimeterx.com/
+  image: PerimeterX.png
+- name : CyberArk
+  url  : https://www.cyberark.com/
+  image: Cyberark.png
+
+silver:
+- name : Twistlock
+  url  : https://www.twistlock.com/
+  image: Twistlock.png
+- name : Checkmarx
+  url  : https://www.checkmarx.com/
+  image: Checkmarx.png
+- name : Comsec Group
+  url  : https://comsecglobal.com/
+  image: Comsec.jpg
+- name : Intel
+  url  : https://www.intel.co.il/content/www/il/he/jobs/jobs-at-intel.html
+  image: Intel.png
+- name : Accenture
+  url  : https://www.accenture.com/il-en/security-index
+  image: Accenture.jpg
+- name : AppSec Labs
+  url  : https://www.appsec-labs.com/
+  image: AppSecLabs.jpg
+- name : SafeBreach
+  url  : https://www.safebreach.com/
+  image: SafeBreach.png
+- name : Cyber Jobs
+  url  : https://www.cyber-jobs.co.il/
+  image: CyberJobs.png
+- name : Microsoft
+  url  : https://www.bluehatil.com
+  image: Microsoft.png
+- name : Ben Gurion University
+  url  : http://in.bgu.ac.il/engn/sise/Pages/MScSpecializationCSS.aspx
+  image: BGU.png
+
+community:
+- name : SheCodes
+  url  : http://www.she-codes.org/
+  image: SheCodes.png
+- name : Check Point
+  url  : https://www.checkpoint.com/
+  image: Checkpoint.jpg
+- name : Tufin
+  url  : https://www.tufin.com/
+  image: Tufin.jpg
+
+alacarte:
+- name : Checkmarx
+  type : Lanyards
+  url  : https://www.checkmarx.com/
+  image: Checkmarx.png
+- name : Check Point
+  type : Badges
+  url  : https://www.checkpoint.com/
+  image: Checkpoint.jpg
+- name : Microsoft
+  url  : https://www.bluehatil.com
+  image: Microsoft.png
+  type : WIA
+- name : Dome9
+  type : T-Shirts
+  url  : https://dome9.com/
+  image: Dome9.png
+- name : Check Point
+  type : T-Shirts
+  url  : https://www.checkpoint.com/
+  image: Checkpoint.jpg
+- name : PerimeterX
+  type : T-Shirts
+  url  : https://www.perimeterx.com/
+  image: PerimeterX.png
+- name : Vata
+  type : T-Shirts
+  url  : https://www.vata.one/
+  image: Vata.png
